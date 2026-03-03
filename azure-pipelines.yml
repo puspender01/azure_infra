@@ -1,0 +1,24 @@
+trigger:
+- main
+pool:
+  name: 'self'
+steps:
+- task: AzureCLI@2
+  displayName: 'Azure CLI '
+  inputs:
+    azureSubscription: 'Pay-As-You-Go (1a2b319f-4aeb-4685-be95-bc2d9d3976d4)'
+    scriptType: ps
+    scriptLocation: inlineScript
+    inlineScript: |
+     terraform init
+     terraform plan
+    workingDirectory: environment/dev
+- task: AzureCLI@2
+  displayName: 'Azure CLI - Apply Terraform'
+  inputs:
+    azureSubscription: 'Pay-As-You-Go (1a2b319f-4aeb-4685-be95-bc2d9d3976d4)'
+    scriptType: ps
+    scriptLocation: inlineScript
+    inlineScript: |
+     terraform apply -auto-approve
+    workingDirectory: environment/dev
